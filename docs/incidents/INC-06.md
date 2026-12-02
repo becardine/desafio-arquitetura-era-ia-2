@@ -19,6 +19,17 @@ Evidência: [original-diagnostic.json](evidence/original-diagnostic.json), colet
 ## Causa
 app/assistant/main.py: app.question, app.prompt e app.answer são atributos incondicionais. prompt.py: employee_block inclui CPF e salário. telemetry.py exporta diretamente ao Jaeger e não aplica política por ambiente.
 
+## Trecho causal na v1-baseline
+
+Arquivo `app/assistant/main.py` na tag original:
+
+```python
+        span.set_attribute("app.origin", "model")
+        span.set_attribute("app.prompt", messages[1]["content"])
+        span.set_attribute("app.answer", answer)
+        span.set_attribute("app.total_tokens", usage.get("total_tokens", 0))
+```
+
 ## Correção e cobertura
 
 Decisão: [0005-telemetry](../adr/0005-telemetry.md).

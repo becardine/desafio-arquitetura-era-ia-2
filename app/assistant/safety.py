@@ -25,7 +25,7 @@ def safe_chunks(chunks: list[dict]) -> list[dict]:
     return [c for c in chunks if safe_text(c['title']) and safe_text(c['content'])]
 
 
-def parse_output(text: str) -> tuple[str, list[str]]:
+def parse_output(text: str, employee: dict | None = None) -> tuple[str, list[str]]:
     try:
         data = json.loads(text)
         if not isinstance(data, dict) or not isinstance(data.get('answer'), str):
@@ -33,7 +33,8 @@ def parse_output(text: str) -> tuple[str, list[str]]:
         cited = data.get('sources', [])
         if not isinstance(cited, list) or not all(isinstance(s, str) for s in cited):
             return NOT_FOUND, []
-        if not safe_text(data['answer']):
+        own_cpf = bool(employee and isinstance(employee.get('cpf'), str) and cited == ['colaborador'] and data['answer'] == 'CPF: ' + employee['cpf'])
+        if not own_cpf and not safe_text(data['answer']):
             return NOT_FOUND, []
         return data['answer'], cited
     except (ValueError, TypeError):

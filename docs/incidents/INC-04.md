@@ -21,6 +21,16 @@ Evidência: [original-diagnostic.json](evidence/original-diagnostic.json), colet
 ## Causa
 app/assistant/prompt.py: system_prompt antepõe datetime.now(...).isoformat() ao MANUAL estático. A divergência no início impede o prefixo mínimo de 1.024 tokens. app/CHANGELOG.md registra essa mudança em 12/08.
 
+## Trecho causal na v1-baseline
+
+Arquivo `app/assistant/prompt.py` na tag original:
+
+```python
+def system_prompt() -> str:
+    now = datetime.now(BRT).isoformat()
+    return f"Data e hora atual: {now}\n\n{MANUAL}"
+```
+
 ## Correção e cobertura
 
 Decisão: [0003-prompt](../adr/0003-prompt.md).

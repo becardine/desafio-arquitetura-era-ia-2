@@ -19,6 +19,22 @@ Evidência: [original-diagnostic.json](evidence/original-diagnostic.json), colet
 ## Causa
 app/assistant/cache.py: exact_key usa apenas a pergunta; get_semantic consulta toda semantic_cache sem filtro de tenant. main.py consulta ambos antes de recuperar documentos.
 
+## Trecho causal na v1-baseline
+
+Arquivo `app/assistant/cache.py` na tag original:
+
+```python
+def exact_key(question: str) -> str:
+    return hashlib.sha256(normalize(question).encode()).hexdigest()
+
+
+def get_exact(question: str) -> dict | None:
+    with db.connect() as conn:
+        row = conn.execute("SELECT response FROM answer_cache WHERE cache_key = %s",
+                           (exact_key(question),)).fetchone()
+    return row[0] if row else None
+```
+
 ## Correção e cobertura
 
 Decisão: [0001-cache](../adr/0001-cache.md).

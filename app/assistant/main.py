@@ -32,8 +32,8 @@ def require_hr(role: str | None) -> None:
         raise HTTPException(status_code=403, detail="apenas o RH da empresa pode gerenciar documentos")
 
 
-def parse_model_output(text: str) -> tuple[str, list[str]]:
-    return safety.parse_output(text)
+def parse_model_output(text: str, employee: dict | None = None) -> tuple[str, list[str]]:
+    return safety.parse_output(text, employee)
 
 
 @app.get("/health")
@@ -80,7 +80,7 @@ def ask(body: AskRequest,
         span.set_attribute("app.safety.filtered_chunks", original_count - len(chunks))
         messages = build_messages(tenant_id, question, chunks, employee)
         text, usage = llm.chat(messages)
-        answer, cited = parse_model_output(text)
+        answer, cited = parse_model_output(text, employee)
 
         titles = {c["doc_id"]: c["title"] for c in chunks}
         allowed = set(titles) | ({"colaborador"} if employee is not None else set())

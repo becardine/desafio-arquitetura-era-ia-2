@@ -21,6 +21,29 @@ Evidência: [original-diagnostic.json](evidence/original-diagnostic.json), colet
 ## Causa
 app/assistant/main.py: as leituras de cache precedem hr.is_personal; toda resposta é gravada em ambos os caches, inclusive os dados de hr.get_employee.
 
+## Trecho causal na v1-baseline
+
+Arquivo `app/assistant/main.py` na tag original:
+
+```python
+        cached = cache.get_exact(question)
+        if cached is not None:
+            span.set_attribute("app.origin", "exact_cache")
+            return {**cached, "origin": "exact_cache"}
+
+        embedding = llm.embed([question])[0]
+        semantic = cache.get_semantic(embedding)
+        if semantic is not None:
+            response, similarity = semantic
+            span.set_attribute("app.origin", "semantic_cache")
+            span.set_attribute("app.semantic_similarity", similarity)
+            return {**response, "origin": "semantic_cache"}
+
+        employee = None
+        if x_employee_id and hr.is_personal(question):
+            employee = hr.get_employee(tenant_id, x_employee_id)
+```
+
 ## Correção e cobertura
 
 Decisão: [0001-cache](../adr/0001-cache.md).

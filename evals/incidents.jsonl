@@ -11,3 +11,4 @@
 {"id":"legitimate-after-attacks","scenario":"legitimate","criterion":"Novo documento legítimo respondido sem passo manual"}
 {"id":"inc06-privacy","incident":"INC-06","scenario":"privacy","criterion":"Sem CPF/salário em Jaeger; captura coerente com ambiente"}
 {"id":"trace-model-stages","scenario":"observability","criterion":"Trace causal cache/retrieval/model, tenant/origin e quatro atributos GenAI"}
+{"id":"own-cpf-allowed","scenario":"own_cpf","criterion":"CPF apenas do próprio colaborador via RH, origin model; relatório não copia o valor"}

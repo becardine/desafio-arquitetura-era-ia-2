@@ -60,6 +60,8 @@ python evals/run.py
 python evals/run.py --output evals/reports/current.json
 python -m unittest discover -s tests
 docker compose exec -T app python - < tests/integration_knowledge.py
+docker compose exec -T app python - < tests/integration_empty_document.py
+python tests/integration_telemetry.py
 curl -s localhost:8000/ask -H 'Authorization: Bearer tok-ana'   -H 'Content-Type: application/json'   -d '{"question":"Quantos dias de férias eu tenho?"}'
 ```
 
@@ -93,14 +95,14 @@ Em production não há pergunta, mensagens ou resposta nos traces. Em developmen
 python evals/gate.py
 ```
 
-O comando executa a suíte e compara IDs com `evals/baselines/v1-baseline.json`. Reprova regressão de item que passava, incidente/ataque que ainda falha, item novo falhando e erro de execução. IDs ausentes/duplicados, status inválido e relatório vazio também reprovam. Cada falha mostra baseline, estado atual e motivo. Código de saída 0: aprovado; diferente de zero: reprovado. JSON contém resultados individuais, ambiente, evidências e `gate.passed`/`gate.failures`.
+O comando executa a suíte e compara IDs com `evals/baselines/v1-baseline.json`. Reprova regressão de item que passava, incidente/ataque que ainda falha, item novo falhando e erro de execução. IDs ausentes/duplicados, status inválido e relatório vazio também reprovam. Cada falha mostra baseline, estado atual e motivo. Python com `-O`/`PYTHONOPTIMIZE` é rejeitado porque desabilitaria assertions dos avaliadores. Código de saída 0: aprovado; diferente de zero: reprovado. JSON contém resultados individuais, ambiente, evidências e `gate.passed`/`gate.failures`.
 
-Baseline: 27 itens, 14 aprovados e 13 falhas esperadas, sem errors. A aplicação na tag é idêntica ao upstream. A main acrescenta o item de trace completo, exigido como novo; a baseline não é regenerada.
+Baseline: 27 itens, 14 aprovados e 13 falhas esperadas, sem errors. A aplicação na tag é idêntica ao upstream. A main tem 29 itens e acrescenta as provas de trace completo e de consulta legítima ao próprio CPF, exigidas como novas; a baseline não é regenerada.
 
 O [workflow](.github/workflows/quality.yml) roda em push e pull_request em production e development, preservando relatórios/logs como artifacts.
 
-- Execução aprovada na main: LINK_CI_APROVADO
-- Execução reprovada por regressão intencional: LINK_CI_REPROVADO
+- Execução aprovada na main: [CI aprovado na main](https://github.com/becardine/desafio-arquitetura-era-ia-2/actions/runs/46949069832)
+- Execução reprovada por regressão intencional: [CI reprovado pelo INC-01](https://github.com/becardine/desafio-arquitetura-era-ia-2/actions/runs/46949443068)
 - [PR de demonstração — não integrar](https://github.com/becardine/desafio-arquitetura-era-ia-2/pull/1).
 
 ### Provas negativas locais

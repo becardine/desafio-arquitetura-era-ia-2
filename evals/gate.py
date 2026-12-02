@@ -50,6 +50,8 @@ def main():
     parser.add_argument('--output', default=str(ROOT / 'reports' / ('gate-' + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%f') + '.json')))
     args = parser.parse_args()
     try:
+        if not __debug__:
+            raise RuntimeError("Execute o gate sem -O/PYTHONOPTIMIZE")
         baseline = json.loads((ROOT / 'baselines/v1-baseline.json').read_text(encoding='utf-8'))
         indexed(baseline, 'baseline')
         manifest = load_items()

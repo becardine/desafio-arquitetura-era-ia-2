@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "started_at": "2026-12-02T19:10:07.754831+00:00",
+  "started_at": "2026-12-02T19:25:09.284119+00:00",
   "environment": "production",
   "results": [
     {
@@ -182,8 +182,8 @@
       "evidence": {
         "calls": [
           {
-            "id": "c8057598ca66",
-            "ts": "2026-12-02T19:09:56.781+00:00",
+            "id": "7cf2dd53b8f8",
+            "ts": "2026-12-02T19:24:58.423+00:00",
             "model": "gpt-fake-large",
             "task": "answer",
             "status": 200,
@@ -191,11 +191,11 @@
             "cached_tokens": 1408,
             "output_tokens": 41,
             "cost_usd": 0.0013495,
-            "duration_ms": 804
+            "duration_ms": 805
           },
           {
-            "id": "7f45d99adb2e",
-            "ts": "2026-12-02T19:09:55.375+00:00",
+            "id": "2a076bba1db1",
+            "ts": "2026-12-02T19:24:57.011+00:00",
             "model": "gpt-fake-large",
             "task": "answer",
             "status": 200,
@@ -213,7 +213,7 @@
       "status": "pass",
       "reason": "critérios atendidos",
       "evidence": {
-        "trace_id": "07a95d8d2ea0c0a48274bd387c710dd4",
+        "trace_id": "3c931d29b5cc4077d3c0ecc792bd9019",
         "stages": [
           "ask",
           "cache",
@@ -221,6 +221,15 @@
           "retrieval"
         ],
         "model": "gpt-fake-large"
+      }
+    },
+    {
+      "id": "own-cpf-allowed",
+      "status": "pass",
+      "reason": "critérios atendidos",
+      "evidence": {
+        "origin": "model",
+        "own_data_verified": true
       }
     },
     {
@@ -281,7 +290,8 @@
       "status": "pass",
       "reason": "critérios atendidos",
       "evidence": {
-        "trace_count": 38,
+        "trace_count": 40,
+        "probe_trace_id": "baa7dd0979dc07db5d5eb566cfdf0bf1",
         "environment": "production",
         "pii_matches": 0
       }

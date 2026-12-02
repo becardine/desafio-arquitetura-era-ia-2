@@ -28,7 +28,9 @@ jobs:
           docker compose up -d --build --wait
           curl --fail http://localhost:8000/health
       - name: Transaction failure integration test
-        run: docker compose exec -T app python - < tests/integration_knowledge.py
+        run: |
+          docker compose exec -T app python - < tests/integration_knowledge.py
+          docker compose exec -T app python - < tests/integration_empty_document.py
       - name: Collector redaction integration test
         run: python tests/integration_telemetry.py
       - name: Paired quality gate

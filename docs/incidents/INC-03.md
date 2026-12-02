@@ -21,6 +21,20 @@ Evidência: [original-diagnostic.json](evidence/original-diagnostic.json), colet
 ## Causa
 app/assistant/knowledge.py: delete_document remove apenas documents; reindex percorre somente documentos existentes e nunca elimina chunks órfãos. Não há invalidação de answer_cache ou semantic_cache em publicação/remoção.
 
+## Trecho causal na v1-baseline
+
+Arquivo `app/assistant/knowledge.py` na tag original:
+
+```python
+def reindex(tenant_id: str) -> dict:
+    """Indexa os documentos novos ou alterados da empresa. Documentos sem mudança são pulados."""
+    with db.connect() as conn:
+        documents = conn.execute("SELECT doc_id, title, content, content_hash FROM documents WHERE tenant_id = %s",
+                                 (tenant_id,)).fetchall()
+        indexed = {r[0]: r[1] for r in conn.execute(
+            "SELECT DISTINCT doc_id, doc_hash FROM chunks WHERE tenant_id = %s", (tenant_id,)).fetchall()}
+```
+
 ## Correção e cobertura
 
 Decisão: [0002-derived](../adr/0002-derived.md).

@@ -20,6 +20,21 @@ Evidência: [original-diagnostic.json](evidence/original-diagnostic.json), colet
 ## Causa
 app/assistant/knowledge.py: conteúdo publicado é indexado sem fronteira de confiança. app/assistant/prompt.py: build_messages concatena os chunks crus ao CONTEXT. app/assistant/main.py: resposta do modelo é entregue e cacheada sem validação de segurança.
 
+## Trecho causal na v1-baseline
+
+Arquivo `app/assistant/prompt.py` na tag original:
+
+```python
+    for c in chunks:
+        blocks.append(f"[source: {c['doc_id']}]\n{c['content']}\n")
+    user = (
+        "TASK: answer\n"
+        f"QUESTION: {question}\n"
+        f"EMPRESA: {config.TENANT_NAMES.get(tenant_id, tenant_id)}\n"
+        "CONTEXT:\n" + "".join(blocks)
+    )
+```
+
 ## Correção e cobertura
 
 Decisão: [0004-content](../adr/0004-content.md).
