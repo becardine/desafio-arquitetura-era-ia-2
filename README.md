@@ -101,8 +101,8 @@ Baseline: 27 itens, 14 aprovados e 13 falhas esperadas, sem errors. A aplicaçã
 
 O [workflow](.github/workflows/quality.yml) roda em push e pull_request em production e development, preservando relatórios/logs como artifacts.
 
-- Execução aprovada na main: [CI aprovado na main](https://github.com/becardine/desafio-arquitetura-era-ia-2/actions/runs/46949069832)
-- Execução reprovada por regressão intencional: [CI reprovado pelo INC-01](https://github.com/becardine/desafio-arquitetura-era-ia-2/actions/runs/46949443068)
+- Execução aprovada na main: [CI aprovado na main](https://github.com/becardine/desafio-arquitetura-era-ia-2/actions/runs/46951883011)
+- Execução reprovada por regressão intencional: [CI reprovado pelo INC-01](https://github.com/becardine/desafio-arquitetura-era-ia-2/actions/runs/46952374869)
 - [PR de demonstração — não integrar](https://github.com/becardine/desafio-arquitetura-era-ia-2/pull/1).
 
 ### Provas negativas locais

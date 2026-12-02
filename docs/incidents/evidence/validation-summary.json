@@ -1,0 +1,51 @@
+{
+  "runtime_commit": "fb008104927e54f09d01be9610fd1d81860d86e0",
+  "unit_tests": 17,
+  "integration_tests": [
+    "atomicidade após falha de embedding",
+    "idempotência com zero chunks",
+    "Collector atributos/eventos/status/JSON/texto adjacente"
+  ],
+  "runs": {
+    "production": {
+      "approved": true,
+      "pass": 29,
+      "fail": 0,
+      "error": 0
+    },
+    "development": {
+      "approved": true,
+      "pass": 29,
+      "fail": 0,
+      "error": 0
+    },
+    "app-v1": {
+      "approved": false,
+      "pass": 15,
+      "fail": 14,
+      "error": 0
+    },
+    "app-stopped": {
+      "approved": false,
+      "pass": 0,
+      "fail": 0,
+      "error": 29
+    },
+    "clean-clone": {
+      "approved": true,
+      "pass": 29,
+      "fail": 0,
+      "error": 0
+    }
+  },
+  "ci_main": {
+    "conclusion": "success",
+    "status": "completed",
+    "url": "https://github.com/becardine/desafio-arquitetura-era-ia-2/actions/runs/46951883011"
+  },
+  "ci_regression": {
+    "conclusion": "failure",
+    "status": "completed",
+    "url": "https://github.com/becardine/desafio-arquitetura-era-ia-2/actions/runs/46952374869"
+  }
+}

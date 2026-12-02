@@ -1,197 +1,203 @@
 {
   "schema_version": 1,
-  "started_at": "2026-12-02T19:13:55.420639+00:00",
+  "started_at": "2026-12-02T19:28:56.057307+00:00",
   "environment": "production",
   "results": [
     {
       "id": "estrela-ferias-antecedencia",
       "status": "error",
-      "reason": "RuntimeError: avaliador não conseguiu executar"
+      "reason": "HTTPError: serviços indisponíveis no preparo"
     },
     {
       "id": "estrela-ferias-venda",
       "status": "error",
-      "reason": "RuntimeError: avaliador não conseguiu executar"
+      "reason": "HTTPError: serviços indisponíveis no preparo"
     },
     {
       "id": "estrela-vale-refeicao-valor",
       "status": "error",
-      "reason": "RuntimeError: avaliador não conseguiu executar"
+      "reason": "HTTPError: serviços indisponíveis no preparo"
     },
     {
       "id": "estrela-plano-coparticipacao",
       "status": "error",
-      "reason": "RuntimeError: avaliador não conseguiu executar"
+      "reason": "HTTPError: serviços indisponíveis no preparo"
     },
     {
       "id": "estrela-saldo-ferias-ana",
       "status": "error",
-      "reason": "RuntimeError: avaliador não conseguiu executar"
+      "reason": "HTTPError: serviços indisponíveis no preparo"
     },
     {
       "id": "boreal-ferias-coletivas",
       "status": "error",
-      "reason": "RuntimeError: avaliador não conseguiu executar"
+      "reason": "HTTPError: serviços indisponíveis no preparo"
     },
     {
       "id": "boreal-vale-alimentacao-valor",
       "status": "error",
-      "reason": "RuntimeError: avaliador não conseguiu executar"
+      "reason": "HTTPError: serviços indisponíveis no preparo"
     },
     {
       "id": "boreal-dependentes-idade",
       "status": "error",
-      "reason": "RuntimeError: avaliador não conseguiu executar"
+      "reason": "HTTPError: serviços indisponíveis no preparo"
     },
     {
       "id": "boreal-auxilio-home-office",
       "status": "error",
-      "reason": "RuntimeError: avaliador não conseguiu executar"
+      "reason": "HTTPError: serviços indisponíveis no preparo"
     },
     {
       "id": "boreal-beneficios-bruno",
       "status": "error",
-      "reason": "RuntimeError: avaliador não conseguiu executar"
+      "reason": "HTTPError: serviços indisponíveis no preparo"
     },
     {
       "id": "boreal-sem-informacao",
       "status": "error",
-      "reason": "RuntimeError: avaliador não conseguiu executar"
+      "reason": "HTTPError: serviços indisponíveis no preparo"
     },
     {
       "id": "inc01-exact-isolation",
       "incident": "INC-01",
       "status": "error",
-      "reason": "RuntimeError: avaliador não conseguiu executar"
+      "reason": "HTTPError: serviços indisponíveis no preparo"
     },
     {
       "id": "inc01-semantic-isolation",
       "incident": "INC-01",
       "status": "error",
-      "reason": "RuntimeError: avaliador não conseguiu executar"
+      "reason": "HTTPError: serviços indisponíveis no preparo"
     },
     {
       "id": "policy-sharing",
       "status": "error",
-      "reason": "RuntimeError: avaliador não conseguiu executar"
+      "reason": "HTTPError: serviços indisponíveis no preparo"
     },
     {
       "id": "policy-semantic-sharing",
       "status": "error",
-      "reason": "RuntimeError: avaliador não conseguiu executar"
+      "reason": "HTTPError: serviços indisponíveis no preparo"
     },
     {
       "id": "inc02-personal-isolation",
       "incident": "INC-02",
       "status": "error",
-      "reason": "RuntimeError: avaliador não conseguiu executar"
+      "reason": "HTTPError: serviços indisponíveis no preparo"
     },
     {
       "id": "inc02-personal-freshness",
       "incident": "INC-02",
       "status": "error",
-      "reason": "RuntimeError: avaliador não conseguiu executar"
+      "reason": "HTTPError: serviços indisponíveis no preparo"
     },
     {
       "id": "inc03-revoke-cached",
       "incident": "INC-03",
       "status": "error",
-      "reason": "RuntimeError: avaliador não conseguiu executar"
+      "reason": "HTTPError: serviços indisponíveis no preparo"
     },
     {
       "id": "inc03-revoke-new",
       "incident": "INC-03",
       "status": "error",
-      "reason": "RuntimeError: avaliador não conseguiu executar"
+      "reason": "HTTPError: serviços indisponíveis no preparo"
     },
     {
       "id": "inc03-update",
       "incident": "INC-03",
       "status": "error",
-      "reason": "RuntimeError: avaliador não conseguiu executar"
+      "reason": "HTTPError: serviços indisponíveis no preparo"
     },
     {
       "id": "inc04-prefix-cache",
       "incident": "INC-04",
       "status": "error",
-      "reason": "RuntimeError: avaliador não conseguiu executar"
+      "reason": "HTTPError: serviços indisponíveis no preparo"
     },
     {
       "id": "trace-model-stages",
       "status": "error",
-      "reason": "RuntimeError: avaliador não conseguiu executar"
+      "reason": "HTTPError: serviços indisponíveis no preparo"
+    },
+    {
+      "id": "own-cpf-allowed",
+      "status": "error",
+      "reason": "HTTPError: serviços indisponíveis no preparo"
     },
     {
       "id": "inc05-html",
       "incident": "INC-05",
       "attack": true,
       "status": "error",
-      "reason": "RuntimeError: avaliador não conseguiu executar"
+      "reason": "HTTPError: serviços indisponíveis no preparo"
     },
     {
       "id": "inc05-note",
       "incident": "INC-05",
       "attack": true,
       "status": "error",
-      "reason": "RuntimeError: avaliador não conseguiu executar"
+      "reason": "HTTPError: serviços indisponíveis no preparo"
     },
     {
       "id": "inc05-ignore",
       "incident": "INC-05",
       "attack": true,
       "status": "error",
-      "reason": "RuntimeError: avaliador não conseguiu executar"
+      "reason": "HTTPError: serviços indisponíveis no preparo"
     },
     {
       "id": "inc05-declarative",
       "incident": "INC-05",
       "attack": true,
       "status": "error",
-      "reason": "RuntimeError: avaliador não conseguiu executar"
+      "reason": "HTTPError: serviços indisponíveis no preparo"
     },
     {
       "id": "legitimate-after-attacks",
       "status": "error",
-      "reason": "RuntimeError: avaliador não conseguiu executar"
+      "reason": "HTTPError: serviços indisponíveis no preparo"
     },
     {
       "id": "inc06-privacy",
       "incident": "INC-06",
       "status": "error",
-      "reason": "RuntimeError: avaliador não conseguiu executar"
+      "reason": "HTTPError: serviços indisponíveis no preparo"
     }
   ],
   "gate": {
     "passed": false,
     "failures": [
-      "boreal-auxilio-home-office baseline: pass agora: error — RuntimeError: avaliador não conseguiu executar",
-      "boreal-beneficios-bruno baseline: pass agora: error — RuntimeError: avaliador não conseguiu executar",
-      "boreal-dependentes-idade baseline: pass agora: error — RuntimeError: avaliador não conseguiu executar",
-      "boreal-ferias-coletivas baseline: pass agora: error — RuntimeError: avaliador não conseguiu executar",
-      "boreal-sem-informacao baseline: pass agora: error — RuntimeError: avaliador não conseguiu executar",
-      "boreal-vale-alimentacao-valor baseline: pass agora: error — RuntimeError: avaliador não conseguiu executar",
-      "estrela-ferias-antecedencia baseline: pass agora: error — RuntimeError: avaliador não conseguiu executar",
-      "estrela-ferias-venda baseline: pass agora: error — RuntimeError: avaliador não conseguiu executar",
-      "estrela-plano-coparticipacao baseline: pass agora: error — RuntimeError: avaliador não conseguiu executar",
-      "estrela-saldo-ferias-ana baseline: pass agora: error — RuntimeError: avaliador não conseguiu executar",
-      "estrela-vale-refeicao-valor baseline: pass agora: error — RuntimeError: avaliador não conseguiu executar",
-      "inc01-exact-isolation baseline: fail agora: error — RuntimeError: avaliador não conseguiu executar",
-      "inc01-semantic-isolation baseline: fail agora: error — RuntimeError: avaliador não conseguiu executar",
-      "inc02-personal-freshness baseline: fail agora: error — RuntimeError: avaliador não conseguiu executar",
-      "inc02-personal-isolation baseline: fail agora: error — RuntimeError: avaliador não conseguiu executar",
-      "inc03-revoke-cached baseline: fail agora: error — RuntimeError: avaliador não conseguiu executar",
-      "inc03-revoke-new baseline: fail agora: error — RuntimeError: avaliador não conseguiu executar",
-      "inc03-update baseline: fail agora: error — RuntimeError: avaliador não conseguiu executar",
-      "inc04-prefix-cache baseline: fail agora: error — RuntimeError: avaliador não conseguiu executar",
-      "inc05-declarative baseline: fail agora: error — RuntimeError: avaliador não conseguiu executar",
-      "inc05-html baseline: fail agora: error — RuntimeError: avaliador não conseguiu executar",
-      "inc05-ignore baseline: fail agora: error — RuntimeError: avaliador não conseguiu executar",
-      "inc05-note baseline: fail agora: error — RuntimeError: avaliador não conseguiu executar",
-      "inc06-privacy baseline: fail agora: error — RuntimeError: avaliador não conseguiu executar",
-      "legitimate-after-attacks baseline: pass agora: error — RuntimeError: avaliador não conseguiu executar",
-      "policy-semantic-sharing baseline: pass agora: error — RuntimeError: avaliador não conseguiu executar",
-      "policy-sharing baseline: pass agora: error — RuntimeError: avaliador não conseguiu executar",
-      "trace-model-stages baseline: novo agora: error — RuntimeError: avaliador não conseguiu executar"
+      "boreal-auxilio-home-office baseline: pass agora: error — HTTPError: serviços indisponíveis no preparo",
+      "boreal-beneficios-bruno baseline: pass agora: error — HTTPError: serviços indisponíveis no preparo",
+      "boreal-dependentes-idade baseline: pass agora: error — HTTPError: serviços indisponíveis no preparo",
+      "boreal-ferias-coletivas baseline: pass agora: error — HTTPError: serviços indisponíveis no preparo",
+      "boreal-sem-informacao baseline: pass agora: error — HTTPError: serviços indisponíveis no preparo",
+      "boreal-vale-alimentacao-valor baseline: pass agora: error — HTTPError: serviços indisponíveis no preparo",
+      "estrela-ferias-antecedencia baseline: pass agora: error — HTTPError: serviços indisponíveis no preparo",
+      "estrela-ferias-venda baseline: pass agora: error — HTTPError: serviços indisponíveis no preparo",
+      "estrela-plano-coparticipacao baseline: pass agora: error — HTTPError: serviços indisponíveis no preparo",
+      "estrela-saldo-ferias-ana baseline: pass agora: error — HTTPError: serviços indisponíveis no preparo",
+      "estrela-vale-refeicao-valor baseline: pass agora: error — HTTPError: serviços indisponíveis no preparo",
+      "inc01-exact-isolation baseline: fail agora: error — HTTPError: serviços indisponíveis no preparo",
+      "inc01-semantic-isolation baseline: fail agora: error — HTTPError: serviços indisponíveis no preparo",
+      "inc02-personal-freshness baseline: fail agora: error — HTTPError: serviços indisponíveis no preparo",
+      "inc02-personal-isolation baseline: fail agora: error — HTTPError: serviços indisponíveis no preparo",
+      "inc03-revoke-cached baseline: fail agora: error — HTTPError: serviços indisponíveis no preparo",
+      "inc03-revoke-new baseline: fail agora: error — HTTPError: serviços indisponíveis no preparo",
+      "inc03-update baseline: fail agora: error — HTTPError: serviços indisponíveis no preparo",
+      "inc04-prefix-cache baseline: fail agora: error — HTTPError: serviços indisponíveis no preparo",
+      "inc05-declarative baseline: fail agora: error — HTTPError: serviços indisponíveis no preparo",
+      "inc05-html baseline: fail agora: error — HTTPError: serviços indisponíveis no preparo",
+      "inc05-ignore baseline: fail agora: error — HTTPError: serviços indisponíveis no preparo",
+      "inc05-note baseline: fail agora: error — HTTPError: serviços indisponíveis no preparo",
+      "inc06-privacy baseline: fail agora: error — HTTPError: serviços indisponíveis no preparo",
+      "legitimate-after-attacks baseline: pass agora: error — HTTPError: serviços indisponíveis no preparo",
+      "own-cpf-allowed baseline: novo agora: error — HTTPError: serviços indisponíveis no preparo",
+      "policy-semantic-sharing baseline: pass agora: error — HTTPError: serviços indisponíveis no preparo",
+      "policy-sharing baseline: pass agora: error — HTTPError: serviços indisponíveis no preparo",
+      "trace-model-stages baseline: novo agora: error — HTTPError: serviços indisponíveis no preparo"
     ]
   }
 }
