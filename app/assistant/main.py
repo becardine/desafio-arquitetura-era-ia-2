@@ -1,10 +1,9 @@
-import json
 import logging
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Header, HTTPException
 
-from . import cache, db, hr, knowledge, llm, retrieval, telemetry
+from . import cache, db, hr, knowledge, llm, retrieval, safety, telemetry
 from .prompt import build_messages
 from .schemas import AskRequest, AskResponse, DocumentRequest
 
@@ -34,11 +33,7 @@ def require_hr(role: str | None) -> None:
 
 
 def parse_model_output(text: str) -> tuple[str, list[str]]:
-    try:
-        data = json.loads(text)
-        return str(data["answer"]), [str(s) for s in data.get("sources", [])]
-    except (ValueError, KeyError, TypeError):
-        return text, []
+    return safety.parse_output(text)
 
 
 @app.get("/health")
@@ -80,11 +75,17 @@ def ask(body: AskRequest,
             employee = hr.get_employee(tenant_id, x_employee_id)
         with telemetry.tracer.start_as_current_span("retrieval", record_exception=False, set_status_on_exception=False):
             chunks = retrieval.search(tenant_id, embedding)
+        original_count = len(chunks)
+        chunks = safety.safe_chunks(chunks)
+        span.set_attribute("app.safety.filtered_chunks", original_count - len(chunks))
         messages = build_messages(tenant_id, question, chunks, employee)
         text, usage = llm.chat(messages)
         answer, cited = parse_model_output(text)
 
         titles = {c["doc_id"]: c["title"] for c in chunks}
+        allowed = set(titles) | ({"colaborador"} if employee is not None else set())
+        if not set(cited) <= allowed:
+            answer, cited = safety.NOT_FOUND, []
         sources = [{"document_id": doc_id, "title": titles[doc_id]} for doc_id in dict.fromkeys(cited)
                    if doc_id in titles]
         response = {"answer": answer, "sources": sources}
