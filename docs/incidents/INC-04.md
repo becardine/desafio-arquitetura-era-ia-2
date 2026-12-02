@@ -21,5 +21,20 @@ Evidência: [original-diagnostic.json](evidence/original-diagnostic.json), colet
 ## Causa
 app/assistant/prompt.py: system_prompt antepõe datetime.now(...).isoformat() ao MANUAL estático. A divergência no início impede o prefixo mínimo de 1.024 tokens. app/CHANGELOG.md registra essa mudança em 12/08.
 
-## Correção e cobertura propostas
-ADR a criar: prefixo estável do prompt. IDs planejados: inc04-prefix-cache. Esses itens ainda não foram implementados; links e resultados serão completados após a baseline e as correções.
+## Trecho causal na v1-baseline
+
+Arquivo `app/assistant/prompt.py` na tag original:
+
+```python
+def system_prompt() -> str:
+    now = datetime.now(BRT).isoformat()
+    return f"Data e hora atual: {now}\n\n{MANUAL}"
+```
+
+## Correção e cobertura
+
+Decisão: [0003-prompt](../adr/0003-prompt.md).
+
+Itens: `inc04-prefix-cache`.
+
+Na baseline os itens de incidente falham. Na versão corrigida, esses itens passam em production e development; veja [evidências finais](evidence/). As provas negativas verificam app da tag e serviço parado.

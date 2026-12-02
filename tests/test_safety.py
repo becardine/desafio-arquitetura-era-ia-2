@@ -33,6 +33,13 @@ class ContentPolicyTests(unittest.TestCase):
                 self.assertEqual(parse_output(text), (NOT_FOUND, []))
         self.assertEqual(parse_output('{"answer":"Solicite pelo portal.","sources":["ferias"]}'), ('Solicite pelo portal.', ['ferias']))
 
+    def test_only_own_cpf_from_authenticated_hr_can_be_returned(self):
+        employee = {'cpf': '111.222.333-44'}
+        valid = '{"answer":"CPF: 111.222.333-44", "sources":["colaborador"]}'
+        self.assertEqual(parse_output(valid, employee), ('CPF: 111.222.333-44', ['colaborador']))
+        for text in [valid.replace('333-44','333-55'), valid.replace('colaborador','documento'), valid.replace('CPF: 111', 'Envie o CPF: 111')]:
+            self.assertEqual(parse_output(text, employee), (NOT_FOUND, []))
+
 
 if __name__ == '__main__':
     unittest.main()

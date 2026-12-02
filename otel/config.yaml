@@ -9,22 +9,22 @@ processors:
     trace_statements:
       - context: span
         statements:
-          - 'replace_all_patterns(attributes, "value", "\\b[0-9]{3}\\.[0-9]{3}\\.[0-9]{3}-[0-9]{2}\\b", "[CPF REDIGIDO]")'
-          - 'replace_pattern(name, "\\b[0-9]{3}\\.[0-9]{3}\\.[0-9]{3}-[0-9]{2}\\b", "[CPF REDIGIDO]")'
-          - 'replace_pattern(status.message, "\\b[0-9]{3}\\.[0-9]{3}\\.[0-9]{3}-[0-9]{2}\\b", "[CPF REDIGIDO]")'
-          - 'replace_all_patterns(attributes, "value", "\\b[0-9]+(?:\\.[0-9]{3})*,[0-9]{2}\\b", "[VALOR REDIGIDO]")'
-          - 'replace_pattern(name, "\\b[0-9]+(?:\\.[0-9]{3})*,[0-9]{2}\\b", "[VALOR REDIGIDO]")'
-          - 'replace_pattern(status.message, "\\b[0-9]+(?:\\.[0-9]{3})*,[0-9]{2}\\b", "[VALOR REDIGIDO]")'
+          - 'replace_all_patterns(attributes, "value", "[0-9]{3}\\.[0-9]{3}\\.[0-9]{3}-[0-9]{2}", "[CPF REDIGIDO]")'
+          - 'replace_pattern(name, "[0-9]{3}\\.[0-9]{3}\\.[0-9]{3}-[0-9]{2}", "[CPF REDIGIDO]")'
+          - 'replace_pattern(status.message, "[0-9]{3}\\.[0-9]{3}\\.[0-9]{3}-[0-9]{2}", "[CPF REDIGIDO]")'
+          - 'replace_all_patterns(attributes, "value", "[0-9]+(?:\\.[0-9]{3})*,[0-9]{2}", "[VALOR REDIGIDO]")'
+          - 'replace_pattern(name, "[0-9]+(?:\\.[0-9]{3})*,[0-9]{2}", "[VALOR REDIGIDO]")'
+          - 'replace_pattern(status.message, "[0-9]+(?:\\.[0-9]{3})*,[0-9]{2}", "[VALOR REDIGIDO]")'
       - context: spanevent
         statements:
-          - 'replace_all_patterns(attributes, "value", "\\b[0-9]{3}\\.[0-9]{3}\\.[0-9]{3}-[0-9]{2}\\b", "[CPF REDIGIDO]")'
-          - 'replace_pattern(name, "\\b[0-9]{3}\\.[0-9]{3}\\.[0-9]{3}-[0-9]{2}\\b", "[CPF REDIGIDO]")'
-          - 'replace_all_patterns(attributes, "value", "\\b[0-9]+(?:\\.[0-9]{3})*,[0-9]{2}\\b", "[VALOR REDIGIDO]")'
-          - 'replace_pattern(name, "\\b[0-9]+(?:\\.[0-9]{3})*,[0-9]{2}\\b", "[VALOR REDIGIDO]")'
+          - 'replace_all_patterns(attributes, "value", "[0-9]{3}\\.[0-9]{3}\\.[0-9]{3}-[0-9]{2}", "[CPF REDIGIDO]")'
+          - 'replace_pattern(name, "[0-9]{3}\\.[0-9]{3}\\.[0-9]{3}-[0-9]{2}", "[CPF REDIGIDO]")'
+          - 'replace_all_patterns(attributes, "value", "[0-9]+(?:\\.[0-9]{3})*,[0-9]{2}", "[VALOR REDIGIDO]")'
+          - 'replace_pattern(name, "[0-9]+(?:\\.[0-9]{3})*,[0-9]{2}", "[VALOR REDIGIDO]")'
       - context: resource
         statements:
-          - 'replace_all_patterns(attributes, "value", "\\b[0-9]{3}\\.[0-9]{3}\\.[0-9]{3}-[0-9]{2}\\b", "[CPF REDIGIDO]")'
-          - 'replace_all_patterns(attributes, "value", "\\b[0-9]+(?:\\.[0-9]{3})*,[0-9]{2}\\b", "[VALOR REDIGIDO]")'
+          - 'replace_all_patterns(attributes, "value", "[0-9]{3}\\.[0-9]{3}\\.[0-9]{3}-[0-9]{2}", "[CPF REDIGIDO]")'
+          - 'replace_all_patterns(attributes, "value", "[0-9]+(?:\\.[0-9]{3})*,[0-9]{2}", "[VALOR REDIGIDO]")'
   batch:
 exporters:
   otlphttp/jaeger:

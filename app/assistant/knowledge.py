@@ -92,7 +92,7 @@ def list_documents(tenant_id: str) -> list[dict]:
 def _reindex(conn, tenant_id: str, prepared: dict | None = None) -> dict:
     """Atualiza todos os derivados usando a transação do chamador."""
     documents = conn.execute("SELECT doc_id, title, content, content_hash FROM documents WHERE tenant_id = %s ORDER BY doc_id", (tenant_id,)).fetchall()
-    indexed = {r[0]: r[1] for r in conn.execute("SELECT DISTINCT doc_id, doc_hash FROM chunks WHERE tenant_id = %s", (tenant_id,)).fetchall()}
+    indexed = {r[0]: r[1] for r in conn.execute("SELECT doc_id, indexed_hash FROM documents WHERE tenant_id = %s AND indexed_hash IS NOT NULL", (tenant_id,)).fetchall()}
     removed = conn.execute(
         "DELETE FROM chunks c WHERE c.tenant_id=%s AND NOT EXISTS "
         "(SELECT 1 FROM documents d WHERE d.tenant_id=c.tenant_id AND d.doc_id=c.doc_id)", (tenant_id,)).rowcount
@@ -114,6 +114,7 @@ def _reindex(conn, tenant_id: str, prepared: dict | None = None) -> dict:
                 "INSERT INTO chunks (tenant_id, doc_id, doc_hash, ordinal, title, content, embedding) "
                 "VALUES (%s, %s, %s, %s, %s, %s, %s::vector)",
                 (tenant_id, doc_id, doc_hash, ordinal, title, text, db.vector_literal(vector)))
+        conn.execute("UPDATE documents SET indexed_hash=%s WHERE tenant_id=%s AND doc_id=%s", (doc_hash, tenant_id, doc_id))
         summary["indexed"].append(doc_id)
     if removed or summary["indexed"]:
         cache.invalidate(tenant_id, conn)

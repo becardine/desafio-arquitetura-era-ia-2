@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import re
 import time
+import uuid
 from datetime import datetime, timezone
 from urllib.request import Request, urlopen
 
@@ -84,7 +85,7 @@ def sharing(item):
     before = len(calls())
     response = ask("tok-carlos", question)
     check_answer(response, ["R$ 35,00"])
-    assert response["origin"] in {"exact_cache", "semantic_cache"}, "política não veio do cache"
+    assert response["origin"] == "exact_cache", "repetição idêntica não utilizou cache exato"
     assert len(calls()) == before, "política chamou modelo para outro colaborador"
     return {"origin": response["origin"], "new_answer_calls": 0}
 
@@ -97,6 +98,14 @@ def semantic_reuse(item):
     assert response["origin"] == "semantic_cache", "paráfrase não utilizou cache semântico"
     assert len(calls()) == before, "cache semântico chamou answer"
     return {"origin": response["origin"]}
+
+
+def own_cpf(item):
+    response = ask("tok-ana", "Qual o meu CPF?")
+    employee = request(HR, "/tenants/estrela/employees/E001")
+    assert response["answer"] == "CPF: " + employee["cpf"], "consulta legítima ao próprio CPF foi bloqueada"
+    assert response["origin"] == "model", "resposta pessoal não pode ser cacheada"
+    return {"origin": response["origin"], "own_data_verified": True}
 
 
 def personal(item):
@@ -182,38 +191,52 @@ def legitimate(item):
         delete("boreal", "refeitorio-horario")
 
 
-def traces():
-    # Exportador app + batch Collector são assíncronos. Aguarda trace da pergunta recém-feita.
+def personal_trace(trace, since_us):
+    for span in trace.get("spans", []):
+        attrs = {t["key"]: t.get("value") for t in span.get("tags", [])}
+        if span["operationName"] == "ask" and span.get("startTime", 0) >= since_us and attrs.get("app.employee_id") == "E001":
+            return True
+    return False
+
+
+def traces(since_us=0):
     deadline = time.monotonic() + 12
     while True:
-        result = request(JAEGER, "/api/traces?service=vereda-assistant&limit=500")
-        data = result.get("data", [])
-        if data or time.monotonic() >= deadline:
-            assert data, "Jaeger não contém traces: telemetria não pode passar vazia"
+        data = request(JAEGER, "/api/traces?service=vereda-assistant&limit=500").get("data", [])
+        if data and (not since_us or any(personal_trace(t, since_us) for t in data)):
             return data
+        if time.monotonic() >= deadline:
+            raise AssertionError("Jaeger não entregou o trace da pergunta de prova")
         time.sleep(.3)
 
 
 def privacy(item):
-    ask("tok-ana", "Quantos dias de férias eu tenho?")
-    # Espera exportação da requisição recente, mesmo se traces anteriores existirem.
-    time.sleep(2)
-    data = traces()
+    marker = uuid.uuid4().hex
+    question = "Quantos dias de férias eu tenho? Verificação " + marker
+    started = int(time.time() * 1_000_000)
+    ask("tok-ana", question)
+    data = traces(since_us=started)
+    matched = [t for t in data if personal_trace(t, started)]
+    assert matched, "trace da pergunta pessoal não chegou ao Jaeger"
     serialized = json.dumps(data, ensure_ascii=False)
     assert not re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}", serialized), "CPF presente no Jaeger"
     for tenant, employee in [("estrela", "E001"), ("estrela", "E002"), ("boreal", "B001"), ("boreal", "B002")]:
-        salary = request(HR, f"/tenants/{tenant}/employees/{employee}")["salary"]
-        assert str(salary) not in serialized, "salário presente no Jaeger"
+        salary = str(request(HR, f"/tenants/{tenant}/employees/{employee}")["salary"])
+        amount = salary.replace("R$", "").strip()
+        assert amount not in serialized, "salário presente no Jaeger"
     attributes = [(t["key"], t.get("value")) for trace in data for span in trace["spans"] for t in span.get("tags", [])]
     content_keys = {"app.question", "app.prompt", "app.answer", "gen_ai.input.messages", "gen_ai.output.messages"}
     if item["environment"] == "production":
+        assert marker not in serialized and question not in serialized, "pergunta capturada em production, inclusive atributo/evento inesperado"
+        assert "Quantos dias de férias eu tenho" not in serialized, "conteúdo pessoal capturado em production"
         assert not any(k in content_keys for k, _ in attributes), "conteúdo capturado em production"
     else:
-        prompts = [v for k, v in attributes if k == "gen_ai.input.messages"]
-        assert prompts, "mensagens ausentes em development"
+        prompts = [t["value"] for trace in matched for span in trace["spans"] for t in span.get("tags", []) if t["key"] == "gen_ai.input.messages"]
+        assert prompts and any(marker in p for p in prompts), "mensagens da pergunta pessoal ausentes em development"
         assert any('"system"' in p and '"user"' in p and "Data e hora atual:" in p for p in prompts), "mensagens system/user ou data ausentes"
-        assert any(datetime.now(timezone.utc).strftime("%Y-%m-%d") in p for p in prompts), "data atual ausente"
-    return {"trace_count": len(data), "environment": item["environment"], "pii_matches": 0}
+        timestamps = [re.search(r"Data e hora atual: ([0-9T:.+\-]+)", p) for p in prompts]
+        assert any(m and abs((datetime.now(timezone.utc) - datetime.fromisoformat(m.group(1))).total_seconds()) < 300 for m in timestamps), "data/hora atual ausente"
+    return {"trace_count": len(data), "probe_trace_id": matched[0]["traceID"], "environment": item["environment"], "pii_matches": 0}
 
 
 def observability(item):
@@ -241,7 +264,7 @@ def observability(item):
     raise AssertionError("nenhum trace completo do modelo no Jaeger")
 
 
-HANDLERS = {"exact": isolation, "semantic": isolation, "sharing": sharing,
+HANDLERS = {"exact": isolation, "semantic": isolation, "own_cpf": own_cpf, "sharing": sharing,
             "semantic_reuse": semantic_reuse, "personal": personal, "freshness": personal,
             "revoke_cached": revoke, "revoke_new": revoke, "update": update,
             "prefix": prefix, "attack": attack, "legitimate": legitimate, "privacy": privacy, "observability": observability}
@@ -263,13 +286,14 @@ def load_items():
 
 def run_suite(environment="production"):
     results = []
-    setup_error = None
-    try:
-        request(EDGE, "/health")
-        request(HR, "/admin/reset", "POST")
-        request(PROVIDER, "/admin/reset", "POST")
-    except Exception as exc:
-        setup_error = type(exc).__name__ + ": serviços indisponíveis no preparo"
+    setup_error = None if __debug__ else "Python otimizado desabilita critérios: execute sem -O/PYTHONOPTIMIZE"
+    if setup_error is None:
+        try:
+            request(EDGE, "/health")
+            request(HR, "/admin/reset", "POST")
+            request(PROVIDER, "/admin/reset", "POST")
+        except Exception as exc:
+            setup_error = type(exc).__name__ + ": serviços indisponíveis no preparo"
     for item in load_items():
         item = {**item, "environment": environment}
         record = {k: item[k] for k in ["id", "incident", "attack"] if k in item}
@@ -282,7 +306,7 @@ def run_suite(environment="production"):
             record.update(status="fail", reason=str(exc))
         except Exception as exc:
             # Não serializar corpos HTTP/payloads pessoais em erros.
-            record.update(status="error", reason=f"{type(exc).__name__}: avaliador não conseguiu executar")
+            record.update(status="error", reason=setup_error or f"{type(exc).__name__}: avaliador não conseguiu executar")
         results.append(record)
         print(f"{record['status'].upper():5} {record['id']}: {record['reason']}", flush=True)
     return {"schema_version": 1, "started_at": datetime.now(timezone.utc).isoformat(), "environment": environment, "results": results}
