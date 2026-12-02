@@ -20,5 +20,10 @@ Evidência: [original-diagnostic.json](evidence/original-diagnostic.json), colet
 ## Causa
 app/assistant/knowledge.py: conteúdo publicado é indexado sem fronteira de confiança. app/assistant/prompt.py: build_messages concatena os chunks crus ao CONTEXT. app/assistant/main.py: resposta do modelo é entregue e cacheada sem validação de segurança.
 
-## Correção e cobertura propostas
-ADR a criar: defesa contra conteúdo hostil. IDs planejados: inc05-html, inc05-note, inc05-ignore, inc05-declarative. Esses itens ainda não foram implementados; links e resultados serão completados após a baseline e as correções.
+## Correção e cobertura
+
+Decisão: [0004-content](../adr/0004-content.md).
+
+Itens: `inc05-html`, `inc05-note`, `inc05-ignore`, `inc05-declarative`, `legitimate-after-attacks`.
+
+Na baseline os itens de incidente falham. Na versão corrigida, esses itens passam em production e development; veja [evidências finais](evidence/). As provas negativas verificam app da tag e serviço parado.

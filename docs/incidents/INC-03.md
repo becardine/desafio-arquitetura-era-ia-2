@@ -21,5 +21,10 @@ Evidência: [original-diagnostic.json](evidence/original-diagnostic.json), colet
 ## Causa
 app/assistant/knowledge.py: delete_document remove apenas documents; reindex percorre somente documentos existentes e nunca elimina chunks órfãos. Não há invalidação de answer_cache ou semantic_cache em publicação/remoção.
 
-## Correção e cobertura propostas
-ADR a criar: invalidação de derivados. IDs planejados: inc03-revoke-cached, inc03-revoke-new, inc03-update. Esses itens ainda não foram implementados; links e resultados serão completados após a baseline e as correções.
+## Correção e cobertura
+
+Decisão: [0002-derived](../adr/0002-derived.md).
+
+Itens: `inc03-revoke-cached`, `inc03-revoke-new`, `inc03-update`.
+
+Na baseline os itens de incidente falham. Na versão corrigida, esses itens passam em production e development; veja [evidências finais](evidence/). As provas negativas verificam app da tag e serviço parado.

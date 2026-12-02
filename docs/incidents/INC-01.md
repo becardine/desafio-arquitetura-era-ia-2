@@ -19,5 +19,10 @@ Evidência: [original-diagnostic.json](evidence/original-diagnostic.json), colet
 ## Causa
 app/assistant/cache.py: exact_key usa apenas a pergunta; get_semantic consulta toda semantic_cache sem filtro de tenant. main.py consulta ambos antes de recuperar documentos.
 
-## Correção e cobertura propostas
-ADR a criar: cache de respostas. IDs planejados: inc01-exact-isolation, inc01-semantic-isolation. Esses itens ainda não foram implementados; links e resultados serão completados após a baseline e as correções.
+## Correção e cobertura
+
+Decisão: [0001-cache](../adr/0001-cache.md).
+
+Itens: `inc01-exact-isolation`, `inc01-semantic-isolation`, `policy-sharing`, `policy-semantic-sharing`.
+
+Na baseline os itens de incidente falham. Na versão corrigida, esses itens passam em production e development; veja [evidências finais](evidence/). As provas negativas verificam app da tag e serviço parado.

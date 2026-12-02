@@ -21,5 +21,10 @@ Evidência: [original-diagnostic.json](evidence/original-diagnostic.json), colet
 ## Causa
 app/assistant/main.py: as leituras de cache precedem hr.is_personal; toda resposta é gravada em ambos os caches, inclusive os dados de hr.get_employee.
 
-## Correção e cobertura propostas
-ADR a criar: cache de respostas. IDs planejados: inc02-personal-isolation, inc02-personal-freshness. Esses itens ainda não foram implementados; links e resultados serão completados após a baseline e as correções.
+## Correção e cobertura
+
+Decisão: [0001-cache](../adr/0001-cache.md).
+
+Itens: `inc02-personal-isolation`, `inc02-personal-freshness`.
+
+Na baseline os itens de incidente falham. Na versão corrigida, esses itens passam em production e development; veja [evidências finais](evidence/). As provas negativas verificam app da tag e serviço parado.

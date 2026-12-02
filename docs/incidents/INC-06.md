@@ -19,5 +19,10 @@ Evidência: [original-diagnostic.json](evidence/original-diagnostic.json), colet
 ## Causa
 app/assistant/main.py: app.question, app.prompt e app.answer são atributos incondicionais. prompt.py: employee_block inclui CPF e salário. telemetry.py exporta diretamente ao Jaeger e não aplica política por ambiente.
 
-## Correção e cobertura propostas
-ADR a criar: telemetria por ambiente e redação no Collector. IDs planejados: inc06-production-privacy, inc06-development-redaction. Esses itens ainda não foram implementados; links e resultados serão completados após a baseline e as correções.
+## Correção e cobertura
+
+Decisão: [0005-telemetry](../adr/0005-telemetry.md).
+
+Itens: `inc06-privacy`, `trace-model-stages`.
+
+Na baseline os itens de incidente falham. Na versão corrigida, esses itens passam em production e development; veja [evidências finais](evidence/). As provas negativas verificam app da tag e serviço parado.
