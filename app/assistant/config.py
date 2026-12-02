@@ -21,5 +21,5 @@ OTEL_EXPORTER_OTLP_ENDPOINT = os.environ.get("OTEL_EXPORTER_OTLP_ENDPOINT", "htt
 
 TENANT_NAMES = {
     "estrela": "Padaria Estrela",
-    "boreal": "MetalÃºrgica Boreal",
+    "boreal": "Metalúrgica Boreal",
 }

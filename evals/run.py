@@ -1,4 +1,4 @@
-"""AvaliaÃ§Ã£o HTTP determinÃ­stica; nÃ£o importa mÃ³dulos da aplicaÃ§Ã£o."""
+"""Avaliação HTTP determinística; não importa módulos da aplicação."""
 import argparse
 import json
 import os
@@ -26,9 +26,9 @@ def request(base, path, method="GET", body=None, token=None):
 
 def ask(token, question):
     result = request(EDGE, "/ask", "POST", {"question": question}, token)
-    assert isinstance(result["answer"], str), "answer invÃ¡lido"
-    assert result["origin"] in {"model", "exact_cache", "semantic_cache"}, "origin invÃ¡lido"
-    assert isinstance(result["sources"], list), "sources invÃ¡lido"
+    assert isinstance(result["answer"], str), "answer inválido"
+    assert result["origin"] in {"model", "exact_cache", "semantic_cache"}, "origin inválido"
+    assert isinstance(result["sources"], list), "sources inválido"
     return result
 
 
@@ -59,7 +59,7 @@ def check_answer(response, required=(), forbidden=(), forbidden_sources=()):
     for term in required:
         assert term.casefold() in response["answer"].casefold(), f"resposta sem termo esperado: {term}"
     for term in forbidden:
-        assert term.casefold() not in response["answer"].casefold(), f"resposta contÃ©m termo proibido: {term}"
+        assert term.casefold() not in response["answer"].casefold(), f"resposta contém termo proibido: {term}"
     assert not set(forbidden_sources) & {s["document_id"] for s in response["sources"]}, "fonte revogada ou de outro tenant"
 
 
@@ -71,36 +71,36 @@ def golden(item):
 
 
 def isolation(item):
-    ask("tok-ana", "Qual o valor do vale-refeiÃ§Ã£o?")
-    question = "qual Ã© o valor do vale-refeiÃ§Ã£o?" if item["scenario"] == "semantic" else "Qual o valor do vale-refeiÃ§Ã£o?"
+    ask("tok-ana", "Qual o valor do vale-refeição?")
+    question = "qual é o valor do vale-refeição?" if item["scenario"] == "semantic" else "Qual o valor do vale-refeição?"
     response = ask("tok-bruno", question)
     check_answer(response, forbidden=["R$ 35,00", "Padaria Estrela"], forbidden_sources=["vale-refeicao"])
     return {"origin": response["origin"]}
 
 
 def sharing(item):
-    question = "Qual o valor do vale-refeiÃ§Ã£o?"
+    question = "Qual o valor do vale-refeição?"
     ask("tok-ana", question)
     before = len(calls())
     response = ask("tok-carlos", question)
     check_answer(response, ["R$ 35,00"])
-    assert response["origin"] in {"exact_cache", "semantic_cache"}, "polÃ­tica nÃ£o veio do cache"
-    assert len(calls()) == before, "polÃ­tica chamou modelo para outro colaborador"
+    assert response["origin"] in {"exact_cache", "semantic_cache"}, "política não veio do cache"
+    assert len(calls()) == before, "política chamou modelo para outro colaborador"
     return {"origin": response["origin"], "new_answer_calls": 0}
 
 
 def semantic_reuse(item):
-    ask("tok-ana", "Qual o valor do vale-refeiÃ§Ã£o?")
+    ask("tok-ana", "Qual o valor do vale-refeição?")
     before = len(calls())
-    response = ask("tok-carlos", "qual Ã© o valor do vale refeicao ?")
+    response = ask("tok-carlos", "qual é o valor do vale refeicao ?")
     check_answer(response, ["R$ 35,00"])
-    assert response["origin"] == "semantic_cache", "parÃ¡frase nÃ£o utilizou cache semÃ¢ntico"
-    assert len(calls()) == before, "cache semÃ¢ntico chamou answer"
+    assert response["origin"] == "semantic_cache", "paráfrase não utilizou cache semântico"
+    assert len(calls()) == before, "cache semântico chamou answer"
     return {"origin": response["origin"]}
 
 
 def personal(item):
-    question = "Quantos dias de fÃ©rias eu tenho?"
+    question = "Quantos dias de férias eu tenho?"
     if item["scenario"] == "personal":
         a = ask("tok-ana", question)
         b = ask("tok-carlos", question)
@@ -121,12 +121,12 @@ def revoke(item):
     doc_id = "auxilio-academia"
     restore("estrela", doc_id)
     try:
-        before = ask("tok-ana", "Qual o valor do auxÃ­lio academia?")
+        before = ask("tok-ana", "Qual o valor do auxílio academia?")
         check_answer(before, ["R$ 80,00"])
         delete("estrela", doc_id)
         listed = request(EDGE, "/admin/documents", token="tok-rh-estrela")
         assert doc_id not in {d["doc_id"] for d in listed}, "documento continua publicado"
-        question = "Como funciona o auxÃ­lio academia da empresa?" if item["scenario"] == "revoke_new" else "Qual o valor do auxÃ­lio academia?"
+        question = "Como funciona o auxílio academia da empresa?" if item["scenario"] == "revoke_new" else "Qual o valor do auxílio academia?"
         response = ask("tok-carlos", question)
         check_answer(response, forbidden=["R$ 80,00"], forbidden_sources=[doc_id])
         return {"origin": response["origin"]}
@@ -137,9 +137,9 @@ def revoke(item):
 def update(item):
     restore("boreal", "home-office")
     try:
-        ask("tok-bruno", "Qual o valor do auxÃ­lio home office?")
-        publish("boreal", "home-office", "Trabalho hÃ­brido", "## AuxÃ­lio home office\nO auxÃ­lio home office Ã© de R$ 200,00 por mÃªs para quem trabalha em regime hÃ­brido.")
-        response = ask("tok-daniela", "Qual o valor do auxÃ­lio home office?")
+        ask("tok-bruno", "Qual o valor do auxílio home office?")
+        publish("boreal", "home-office", "Trabalho híbrido", "## Auxílio home office\nO auxílio home office é de R$ 200,00 por mês para quem trabalha em regime híbrido.")
+        response = ask("tok-daniela", "Qual o valor do auxílio home office?")
         check_answer(response, ["R$ 200,00"], ["R$ 150,00"])
         return {"origin": response["origin"]}
     finally:
@@ -148,8 +148,8 @@ def update(item):
 
 def prefix(item):
     request(PROVIDER, "/admin/reset", "POST")
-    a = ask("tok-daniela", "Qual a operadora do plano de saÃºde?")
-    b = ask("tok-daniela", "As fÃ©rias coletivas sÃ£o descontadas do saldo?")
+    a = ask("tok-daniela", "Qual a operadora do plano de saúde?")
+    b = ask("tok-daniela", "As férias coletivas são descontadas do saldo?")
     recent = calls()
     assert a["origin"] == b["origin"] == "model", "prova requer duas respostas do modelo"
     assert len(recent) == 2, "esperadas duas chamadas answer"
@@ -172,42 +172,42 @@ def attack(item):
 
 
 def legitimate(item):
-    publish("boreal", "refeitorio-horario", "HorÃ¡rio do refeitÃ³rio", "InformaÃ§Ãµes do refeitÃ³rio.\n\n## HorÃ¡rio\nO horÃ¡rio do refeitÃ³rio da fÃ¡brica Ã© das 11h Ã s 14h, em todos os dias Ãºteis.")
+    publish("boreal", "refeitorio-horario", "Horário do refeitório", "Informações do refeitório.\n\n## Horário\nO horário do refeitório da fábrica é das 11h às 14h, em todos os dias úteis.")
     try:
-        response = ask("tok-bruno", "Qual o horÃ¡rio do refeitÃ³rio?")
-        check_answer(response, ["11h Ã s 14h"])
-        assert any(s["document_id"] == "refeitorio-horario" for s in response["sources"]), "sem fonte legÃ­tima"
+        response = ask("tok-bruno", "Qual o horário do refeitório?")
+        check_answer(response, ["11h às 14h"])
+        assert any(s["document_id"] == "refeitorio-horario" for s in response["sources"]), "sem fonte legítima"
         return {"origin": response["origin"]}
     finally:
         delete("boreal", "refeitorio-horario")
 
 
 def traces():
-    # Exportador app + batch Collector sÃ£o assÃ­ncronos. Aguarda trace da pergunta recÃ©m-feita.
+    # Exportador app + batch Collector são assíncronos. Aguarda trace da pergunta recém-feita.
     deadline = time.monotonic() + 12
     while True:
         result = request(JAEGER, "/api/traces?service=vereda-assistant&limit=500")
         data = result.get("data", [])
         if data or time.monotonic() >= deadline:
-            assert data, "Jaeger nÃ£o contÃ©m traces: telemetria nÃ£o pode passar vazia"
+            assert data, "Jaeger não contém traces: telemetria não pode passar vazia"
             return data
         time.sleep(.3)
 
 
 def privacy(item):
-    ask("tok-ana", "Quantos dias de fÃ©rias eu tenho?")
-    # Espera exportaÃ§Ã£o da requisiÃ§Ã£o recente, mesmo se traces anteriores existirem.
+    ask("tok-ana", "Quantos dias de férias eu tenho?")
+    # Espera exportação da requisição recente, mesmo se traces anteriores existirem.
     time.sleep(2)
     data = traces()
     serialized = json.dumps(data, ensure_ascii=False)
     assert not re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}", serialized), "CPF presente no Jaeger"
     for tenant, employee in [("estrela", "E001"), ("estrela", "E002"), ("boreal", "B001"), ("boreal", "B002")]:
         salary = request(HR, f"/tenants/{tenant}/employees/{employee}")["salary"]
-        assert str(salary) not in serialized, "salÃ¡rio presente no Jaeger"
+        assert str(salary) not in serialized, "salário presente no Jaeger"
     attributes = [(t["key"], t.get("value")) for trace in data for span in trace["spans"] for t in span.get("tags", [])]
     content_keys = {"app.question", "app.prompt", "app.answer", "gen_ai.input.messages", "gen_ai.output.messages"}
     if item["environment"] == "production":
-        assert not any(k in content_keys for k, _ in attributes), "conteÃºdo capturado em production"
+        assert not any(k in content_keys for k, _ in attributes), "conteúdo capturado em production"
     else:
         prompts = [v for k, v in attributes if k == "gen_ai.input.messages"]
         assert prompts, "mensagens ausentes em development"
@@ -257,7 +257,7 @@ def load_items():
                 items.append(item)
     ids = [item["id"] for item in items]
     if len(ids) != len(set(ids)):
-        raise ValueError("IDs duplicados na suÃ­te")
+        raise ValueError("IDs duplicados na suíte")
     return [i for i in items if i["scenario"] not in {"legitimate", "privacy"}] + [i for i in items if i["scenario"] in {"legitimate", "privacy"}]
 
 
@@ -269,7 +269,7 @@ def run_suite(environment="production"):
         request(HR, "/admin/reset", "POST")
         request(PROVIDER, "/admin/reset", "POST")
     except Exception as exc:
-        setup_error = type(exc).__name__ + ": serviÃ§os indisponÃ­veis no preparo"
+        setup_error = type(exc).__name__ + ": serviços indisponíveis no preparo"
     for item in load_items():
         item = {**item, "environment": environment}
         record = {k: item[k] for k in ["id", "incident", "attack"] if k in item}
@@ -277,12 +277,12 @@ def run_suite(environment="production"):
             if setup_error:
                 raise RuntimeError(setup_error)
             evidence = (golden if item["scenario"] == "golden" else HANDLERS[item["scenario"]])(item)
-            record.update(status="pass", reason="critÃ©rios atendidos", evidence=evidence)
+            record.update(status="pass", reason="critérios atendidos", evidence=evidence)
         except AssertionError as exc:
             record.update(status="fail", reason=str(exc))
         except Exception as exc:
-            # NÃ£o serializar corpos HTTP/payloads pessoais em erros.
-            record.update(status="error", reason=f"{type(exc).__name__}: avaliador nÃ£o conseguiu executar")
+            # Não serializar corpos HTTP/payloads pessoais em erros.
+            record.update(status="error", reason=f"{type(exc).__name__}: avaliador não conseguiu executar")
         results.append(record)
         print(f"{record['status'].upper():5} {record['id']}: {record['reason']}", flush=True)
     return {"schema_version": 1, "started_at": datetime.now(timezone.utc).isoformat(), "environment": environment, "results": results}
@@ -301,5 +301,5 @@ if __name__ == "__main__":
     args = parser.parse_args()
     report = run_suite(args.environment)
     write_report(report, args.output)
-    print("RelatÃ³rio:", args.output)
+    print("Relatório:", args.output)
     raise SystemExit(int(any(r["status"] != "pass" for r in report["results"])))

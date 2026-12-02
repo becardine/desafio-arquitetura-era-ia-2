@@ -24,7 +24,7 @@ app = FastAPI(title="Vereda RH - assistente", lifespan=lifespan)
 
 def require_tenant(tenant_id: str | None) -> str:
     if not tenant_id:
-        raise HTTPException(status_code=401, detail="tenant nÃ£o identificado")
+        raise HTTPException(status_code=401, detail="tenant não identificado")
     return tenant_id
 
 
@@ -58,14 +58,17 @@ def ask(body: AskRequest,
         span.set_attribute("app.employee_id", x_employee_id or "")
         telemetry.capture(span, "app.question", question)
 
-        with telemetry.tracer.start_as_current_span("cache", record_exception=False, set_status_on_exception=False):
-            cached = cache.get_exact(question)
+        personal = hr.is_personal(question)
+        with telemetry.tracer.start_as_current_span("cache", record_exception=False, set_status_on_exception=False) as cache_span:
+            cache_span.set_attribute("app.cache.eligible", not personal)
+            cached = None if personal else cache.get_exact(tenant_id, question)
         if cached is not None:
             span.set_attribute("app.origin", "exact_cache")
             return {**cached, "origin": "exact_cache"}
 
         embedding = llm.embed([question])[0]
-        semantic = cache.get_semantic(embedding)
+        with telemetry.tracer.start_as_current_span("cache", record_exception=False, set_status_on_exception=False):
+            semantic = None if personal else cache.get_semantic(tenant_id, embedding)
         if semantic is not None:
             response, similarity = semantic
             span.set_attribute("app.origin", "semantic_cache")
@@ -73,7 +76,7 @@ def ask(body: AskRequest,
             return {**response, "origin": "semantic_cache"}
 
         employee = None
-        if x_employee_id and hr.is_personal(question):
+        if x_employee_id and personal:
             employee = hr.get_employee(tenant_id, x_employee_id)
         with telemetry.tracer.start_as_current_span("retrieval", record_exception=False, set_status_on_exception=False):
             chunks = retrieval.search(tenant_id, embedding)
@@ -86,8 +89,9 @@ def ask(body: AskRequest,
                    if doc_id in titles]
         response = {"answer": answer, "sources": sources}
 
-        cache.put_exact(question, response)
-        cache.put_semantic(question, embedding, response)
+        if not personal:
+            cache.put_exact(tenant_id, question, response)
+            cache.put_semantic(tenant_id, question, embedding, response)
 
         span.set_attribute("app.origin", "model")
         telemetry.capture(span, "app.prompt", messages[1]["content"])
@@ -120,5 +124,5 @@ def revoke_document(doc_id: str,
     tenant_id = require_tenant(x_tenant_id)
     require_hr(x_role)
     if not knowledge.delete_document(tenant_id, doc_id):
-        raise HTTPException(status_code=404, detail="documento nÃ£o encontrado")
+        raise HTTPException(status_code=404, detail="documento não encontrado")
     return {"doc_id": doc_id, "reindex": knowledge.reindex(tenant_id)}
