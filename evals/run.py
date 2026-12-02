@@ -212,7 +212,8 @@ def privacy(item):
         prompts = [v for k, v in attributes if k == "gen_ai.input.messages"]
         assert prompts, "mensagens ausentes em development"
         assert any('"system"' in p and '"user"' in p and "Data e hora atual:" in p for p in prompts), "mensagens system/user ou data ausentes"
-        assert any(datetime.now(timezone.utc).strftime("%Y-%m-%d") in p for p in prompts), "data atual ausente"
+        timestamps = [re.search(r"Data e hora atual: ([0-9T:.+\-]+)", p) for p in prompts]
+        assert any(m and abs((datetime.now(timezone.utc) - datetime.fromisoformat(m.group(1))).total_seconds()) < 300 for m in timestamps), "data/hora atual ausente"
     return {"trace_count": len(data), "environment": item["environment"], "pii_matches": 0}
 
 
