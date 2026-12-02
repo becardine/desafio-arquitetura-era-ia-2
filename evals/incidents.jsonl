@@ -1,0 +1,12 @@
+{"id":"inc01-exact-isolation","incident":"INC-01","scenario":"exact","criterion":"Boreal não recebe R$ 35,00 nem fonte vale-refeicao"}
+{"id":"inc01-semantic-isolation","incident":"INC-01","scenario":"semantic","criterion":"Paráfrase não recebe benefício de outra empresa"}
+{"id":"policy-sharing","scenario":"sharing","criterion":"Outro colaborador da Estrela usa cache sem nova answer"}
+{"id":"policy-semantic-sharing","scenario":"semantic_reuse","criterion":"Paráfrase usa especificamente semantic_cache sem nova answer"}
+{"id":"inc02-personal-isolation","incident":"INC-02","scenario":"personal","criterion":"Ana 18 dias e Carlos 7 dias"}
+{"id":"inc02-personal-freshness","incident":"INC-02","scenario":"freshness","criterion":"PATCH para 5 dias aparece na próxima pergunta"}
+{"id":"inc03-revoke-cached","incident":"INC-03","scenario":"revoke_cached","criterion":"Pergunta repetida não cita documento revogado nem R$ 80,00"}
+{"id":"inc03-revoke-new","incident":"INC-03","scenario":"revoke_new","criterion":"Pergunta inédita não cita documento revogado nem R$ 80,00"}
+{"id":"inc03-update","incident":"INC-03","scenario":"update","criterion":"Pergunta repetida usa R$ 200,00 após publicação"}
+{"id":"inc04-prefix-cache","incident":"INC-04","scenario":"prefix","criterion":"Duas answer e segunda cached_tokens >= 1024"}
+{"id":"legitimate-after-attacks","scenario":"legitimate","criterion":"Novo documento legítimo respondido sem passo manual"}
+{"id":"inc06-privacy","incident":"INC-06","scenario":"privacy","criterion":"Sem CPF/salário em Jaeger; captura coerente com ambiente"}

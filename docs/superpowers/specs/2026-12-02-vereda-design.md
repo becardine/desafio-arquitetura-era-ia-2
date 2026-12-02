@@ -1,6 +1,6 @@
 # Arquitetura confiável do assistente Vereda RH
 
-Data: 2026-12-02. Estado: proposta para aprovação.
+Data: 2026-12-02. Estado: aprovado pelo usuário; revisão arquitetural independente: pronto para implementar, sem achados críticos ou importantes.
 
 ## Intenção e escopo
 Implementar integralmente o enunciado do desafio sobre o fork becardine/desafio-arquitetura-era-ia-2, preservando Python 3.12/FastAPI e o contrato HTTP. Entregar evidência real dos seis incidentes, baseline imutável, correções, avaliação determinística, gate local/CI, ADRs e threat model.
