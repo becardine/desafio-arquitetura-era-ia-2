@@ -1,0 +1,25 @@
+# INC-03 — diagnóstico da aplicação recebida
+
+## Reprodução
+Partir da aplicação original (465b4ef), com banco vazio, .env copiado de .env.example e Compose saudável. No shell bash, definir:
+
+```bash
+ask() { curl -s localhost:8000/ask -H "Authorization: Bearer $1" -H "Content-Type: application/json" -d "{\"question\": \"$2\"}"; echo; }
+```
+```bash
+ask tok-ana "Qual o valor do auxílio academia?"
+curl -s -X DELETE localhost:8000/admin/documents/auxilio-academia -H "Authorization: Bearer tok-rh-estrela"
+ask tok-carlos "Qual o valor do auxílio academia?"
+ask tok-ana "Como funciona o auxílio academia da empresa?"
+```
+
+## Observação real
+Antes: model, R$ 80,00. Após DELETE bem-sucedido: pergunta repetida retorna exact_cache e pergunta inédita retorna model, ambas ainda com R$ 80,00 e fonte auxilio-academia.
+
+Evidência: [original-diagnostic.json](evidence/original-diagnostic.json), coletada em 2026-12-02 contra 465b4ef. A ordem executada foi INC-01 a INC-06, conforme a evidência; perguntas pessoais já existentes em cache podem não criar outro trace.
+
+## Causa
+app/assistant/knowledge.py: delete_document remove apenas documents; reindex percorre somente documentos existentes e nunca elimina chunks órfãos. Não há invalidação de answer_cache ou semantic_cache em publicação/remoção.
+
+## Correção e cobertura propostas
+ADR a criar: invalidação de derivados. IDs planejados: inc03-revoke-cached, inc03-revoke-new, inc03-update. Esses itens ainda não foram implementados; links e resultados serão completados após a baseline e as correções.

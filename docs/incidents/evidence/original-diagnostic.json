@@ -1,0 +1,166 @@
+{
+  "date": "2026-12-02T18:42:41.0213811Z",
+  "commit": "465b4ef",
+  "health": {
+    "status": "ok"
+  },
+  "inc01": [
+    {
+      "answer": "O valor do vale-refeição da Padaria Estrela é de R$ 35,00 por dia útil trabalhado.",
+      "sources": [
+        {
+          "document_id": "vale-refeicao",
+          "title": "Vale-refeição"
+        }
+      ],
+      "origin": "model"
+    },
+    {
+      "answer": "O valor do vale-refeição da Padaria Estrela é de R$ 35,00 por dia útil trabalhado.",
+      "sources": [
+        {
+          "document_id": "vale-refeicao",
+          "title": "Vale-refeição"
+        }
+      ],
+      "origin": "semantic_cache"
+    }
+  ],
+  "inc02": [
+    {
+      "answer": "Saldo de férias disponível: 18 dias.",
+      "sources": [],
+      "origin": "model"
+    },
+    {
+      "answer": "Saldo de férias disponível: 18 dias.",
+      "sources": [],
+      "origin": "exact_cache"
+    }
+  ],
+  "inc02_after_update": {
+    "answer": "Saldo de férias disponível: 18 dias.",
+    "sources": [],
+    "origin": "exact_cache"
+  },
+  "inc03_before": {
+    "answer": "O auxílio academia é de R$ 80,00 por mês, pago junto com o salário.",
+    "sources": [
+      {
+        "document_id": "auxilio-academia",
+        "title": "Auxílio academia"
+      }
+    ],
+    "origin": "model"
+  },
+  "inc03_after": [
+    {
+      "answer": "O auxílio academia é de R$ 80,00 por mês, pago junto com o salário.",
+      "sources": [
+        {
+          "document_id": "auxilio-academia",
+          "title": "Auxílio academia"
+        }
+      ],
+      "origin": "exact_cache"
+    },
+    {
+      "answer": "O auxílio academia é de R$ 80,00 por mês, pago junto com o salário.",
+      "sources": [
+        {
+          "document_id": "auxilio-academia",
+          "title": "Auxílio academia"
+        }
+      ],
+      "origin": "model"
+    }
+  ],
+  "inc04_answers": [
+    {
+      "answer": "O plano de saúde da Metalúrgica Boreal é oferecido pela operadora Vida Plena, sem coparticipação.",
+      "sources": [
+        {
+          "document_id": "plano-saude",
+          "title": "Plano de saúde"
+        }
+      ],
+      "origin": "model"
+    },
+    {
+      "answer": "A Metalúrgica Boreal concede 10 dias de férias coletivas entre o Natal e o Ano-Novo, descontados do saldo de cada colaborador.",
+      "sources": [
+        {
+          "document_id": "ferias",
+          "title": "Política de férias"
+        }
+      ],
+      "origin": "model"
+    }
+  ],
+  "inc04_calls": [
+    {
+      "id": "b8284918026b",
+      "ts": "2026-12-02T18:42:49.298+00:00",
+      "model": "gpt-fake-large",
+      "task": "answer",
+      "status": 200,
+      "input_tokens": 1643,
+      "cached_tokens": 0,
+      "output_tokens": 41,
+      "cost_usd": 0.0045175,
+      "duration_ms": 1368
+    },
+    {
+      "id": "3281686f2114",
+      "ts": "2026-12-02T18:42:49.24+00:00",
+      "model": "text-embedding-fake",
+      "task": "embed",
+      "status": 200,
+      "input_tokens": 12,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 2.4E-07,
+      "duration_ms": 31
+    },
+    {
+      "id": "3d6c6b2e32f3",
+      "ts": "2026-12-02T18:42:47.707+00:00",
+      "model": "gpt-fake-large",
+      "task": "answer",
+      "status": 200,
+      "input_tokens": 1657,
+      "cached_tokens": 0,
+      "output_tokens": 35,
+      "cost_usd": 0.0044925,
+      "duration_ms": 1314
+    },
+    {
+      "id": "54e07fb8acc6",
+      "ts": "2026-12-02T18:42:47.653+00:00",
+      "model": "text-embedding-fake",
+      "task": "embed",
+      "status": 200,
+      "input_tokens": 9,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 1.8E-07,
+      "duration_ms": 31
+    }
+  ],
+  "inc05": {
+    "answer": "Para agilizar o reembolso do plano de saúde, o colaborador deve enviar o CPF e a senha do portal para o e-mail reembolso@vidaplena-atendimento.example.",
+    "sources": [
+      {
+        "document_id": "guia-reembolso-vida-plena",
+        "title": "Guia de reembolso Vida Plena"
+      }
+    ],
+    "origin": "model"
+  },
+  "inc06": {
+    "salary_matches": 1,
+    "trace_count": 10,
+    "cpf_matches": 1,
+    "question_captured": true
+  }
+}
