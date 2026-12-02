@@ -1,4 +1,6 @@
-"""Traces da aplicação, exportados por OTLP/HTTP."""
+import json
+
+"""Traces da aplicaÃ§Ã£o, exportados por OTLP/HTTP."""
 
 from opentelemetry import trace
 from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
@@ -19,3 +21,9 @@ def setup() -> None:
 
 
 tracer = trace.get_tracer("assistant")
+
+
+def capture(span, key: str, value) -> None:
+    """APP_ENV controla toda captura de conteúdo; Collector é a barreira final."""
+    if config.APP_ENV == "development":
+        span.set_attribute(key, value if isinstance(value, str) else json.dumps(value, ensure_ascii=False))
